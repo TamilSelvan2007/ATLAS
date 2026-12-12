@@ -30,5 +30,154 @@ $("loadInbox").onclick=async()=>{if(cloud){const {data:{user}}=await sb.auth.get
 const box=$("ownerInbox");box.innerHTML="";let pending=messages.filter(m=>m.status==="pending"&&localYearUnlocked(m.birthday_year));if(!pending.length){say("inboxStatus","No pending messages. Your inbox is clear.");return}say("inboxStatus",pending.length+" message(s) waiting for your decision.");pending.forEach(m=>{let card=document.createElement("article");card.className="owner-message";let title=document.createElement("small");title.textContent="BIRTHDAY "+m.birthday_year+" · "+(m.is_anonymous?"Anonymous":m.sender_name||"Unidentified")+" · "+new Date(m.created_at).toLocaleString();let body=document.createElement("p");body.textContent=m.body;let reveal=document.createElement("button");reveal.className="moment-action";reveal.textContent="REVEAL AS STAR";reveal.onclick=()=>setStatus(m.id,"revealed");let del=document.createElement("button");del.className="moment-action";del.textContent="DELETE";del.onclick=()=>deleteMessage(m.id);card.append(title,body,reveal,del);box.append(card)})};
 async function setStatus(id,status){if(cloud){const {error}=await sb.from("atlas_wish_messages").update({status}).eq("id",id);if(error)return say("inboxStatus",error.message)}else{messages=localLoad();messages=messages.map(m=>m.id===id?{...m,status}:m);localSave()}await loadMessages();$("loadInbox").click()}
 async function deleteMessage(id){if(cloud){const {error}=await sb.from("atlas_wish_messages").delete().eq("id",id);if(error)return say("inboxStatus",error.message)}else{messages=localLoad().filter(m=>m.id!==id);localSave()}await loadMessages();$("loadInbox").click()}
+const inviteParams = new URLSearchParams(location.hash.slice(1));
+const ownershipToken = inviteParams.get("invite");
+
+if (ownershipToken) {
+  $("ownershipAcceptPanel").hidden = false;
+  say("ownershipAcceptStatus", "Invitation detected. Sign in with the invited verified email, then accept ownership.");
+}
+
+$("createOwnershipInvite").onclick = async () => {
+  if (!cloud) {
+    say("ownershipInviteStatus", "Connect to your ATLAS cloud account before creating an invitation.");
+    return;
+  }
+
+  const recipientEmail = $("ownershipRecipientEmail").value.trim().toLowerCase();
+
+  if (!recipientEmail) {
+    say("ownershipInviteStatus", "Enter the recipient's verified email address.");
+    return;
+  }
+
+  say("ownershipInviteStatus", "Verifying your account and constellation...");
+
+  try {
+    const { data: authData, error: authError } = await sb.auth.getUser();
+    const user = authData?.user;
+
+    if (authError || !user) {
+      say("ownershipInviteStatus", "Please sign in to your ATLAS account first.");
+      window.ATLAS_AUTH?.open();
+      return;
+    }
+
+    if (!user.email_confirmed_at) {
+      say("ownershipInviteStatus", "Verify your ATLAS email address before inviting someone.");
+      return;
+    }
+
+    const { data: constellation, error: constellationError } = await sb
+      .from("atlas_constellations")
+      .select("id")
+      .eq("owner_id", user.id)
+      .maybeSingle();
+
+    if (constellationError || !constellation) {
+      say("ownershipInviteStatus", "Create your cloud constellation before transferring ownership.");
+      return;
+    }
+
+    say("ownershipInviteStatus", "Creating your secure invitation...");
+
+    const { data, error } = await sb.functions.invoke("atlas-ownership", {
+      body: {
+        operation: "create",
+        recipient_email: recipientEmail,
+        constellation_id: constellation.id
+      }
+    });
+
+    if (error) {
+      say("ownershipInviteStatus", "Invitation failed: " + error.message);
+      return;
+    }
+
+    if (!data?.success || !data?.invitation_url) {
+      say("ownershipInviteStatus", data?.error || "The invitation could not be created.");
+      return;
+    }
+
+    $("ownershipInviteLink").value = data.invitation_url;
+    $("ownershipInviteLinkArea").hidden = false;
+    say("ownershipInviteStatus", "Invitation created. It expires in " + data.expires_in_days + " days. Share the link privately.");
+  } catch (error) {
+    say("ownershipInviteStatus", "Unexpected error: " + error.message);
+  }
+};
+
+$("copyOwnershipInvite").onclick = async () => {
+  const link = $("ownershipInviteLink").value;
+  if (!link) return;
+
+  try {
+    await navigator.clipboard.writeText(link);
+    say("ownershipInviteStatus", "Invitation link copied. Share it privately with the recipient.");
+  } catch {
+    $("ownershipInviteLink").select();
+    say("ownershipInviteStatus", "Select and copy the invitation link.");
+  }
+};
+
+$("acceptOwnershipInvite").onclick = async () => {
+  if (!ownershipToken) {
+    say("ownershipAcceptStatus", "No valid invitation token was found in this link.");
+    return;
+  }
+
+  if (!cloud) {
+    say("ownershipAcceptStatus", "ATLAS cloud authentication is not configured.");
+    return;
+  }
+
+  try {
+    const { data: authData, error: authError } = await sb.auth.getUser();
+    const user = authData?.user;
+
+    if (authError || !user) {
+      say("ownershipAcceptStatus", "Please sign in using the invited ATLAS account, then press ACCEPT OWNERSHIP.");
+      window.ATLAS_AUTH?.open();
+      return;
+    }
+
+    if (!user.email_confirmed_at) {
+      say("ownershipAcceptStatus", "Verify your ATLAS email address before accepting.");
+      return;
+    }
+
+    say("ownershipAcceptStatus", "Verifying invitation and account...");
+
+    const { data, error } = await sb.functions.invoke("atlas-ownership", {
+      body: {
+        operation: "accept",
+        token: ownershipToken
+      }
+    });
+
+    if (error) {
+      say("ownershipAcceptStatus", "Acceptance failed: " + error.message);
+      return;
+    }
+
+    if (!data?.success) {
+      say("ownershipAcceptStatus", data?.error || "Ownership transfer could not be completed.");
+      return;
+    }
+
+    say("ownershipAcceptStatus", "Ownership transferred successfully! Reloading your constellation...");
+    history.replaceState(null, "", location.pathname + location.search);
+    setTimeout(() => location.reload(), 1500);
+
+  } catch (error) {
+    say("ownershipAcceptStatus", "Unexpected error: " + error.message);
+  }
+};
+
+window.addEventListener("atlas:auth", (event) => {
+  if (ownershipToken && event.detail?.user) {
+    say("ownershipAcceptStatus", "Account signed in. Check that this is the invited email, then press ACCEPT OWNERSHIP.");
+  }
+});
 function clock(){let d=new Date();$("momentsClock").textContent=d.toLocaleTimeString([], {hour12:false});$("momentsYear").textContent=d.getFullYear()}clock();setInterval(clock,1000);boot();
 })();

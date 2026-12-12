@@ -1,0 +1,13 @@
+ATLAS v1.0 — SETUP CHECKLIST (see README.md for detail)
+
+[ ] Push this folder to a GitHub repo (branch main).
+[ ] Settings > Pages > Source: GitHub Actions. Confirm the Deploy ATLAS workflow succeeds.
+[ ] Open the live link on phone and laptop; confirm the gear (appearance) button and quiz work.
+[ ] Make a visible change, push, and confirm the 'new version' banner appears on an open tab.
+[ ] Create a Supabase project; run both SQL migrations in order.
+[ ] Put URL + anon key in js/supabase-config.js and push.
+[ ] Set Auth Site URL + Redirect URLs to the live link.
+[ ] Two-browser test: sign up, sync notes, sign in as a second user, confirm isolation.
+[ ] Test password reset from a real email.
+[ ] (Optional) deploy atlas-ai-tutor and submit-wish functions; set AI_PROVIDER_API_KEY as a secret.
+[ ] Spot-check Library links in a browser (they were not link-checked from the build sandbox).

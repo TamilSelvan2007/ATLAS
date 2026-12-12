@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06111f">
+  <meta name="description" content="ATLAS — Adaptive Toolkit for Learning, Architecture & Systems.">
+  <title>ATLAS | Mark 0</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png"><script src="js/theme.js"></script></head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="scanline"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="ATLAS home">
+      <span class="brand-symbol">A</span>
+      <span class="brand-name">ATLAS<span>.</span></span>
+    </a>
+    <div class="top-status"><i class="status-light"></i> SYSTEM ONLINE <span class="status-divider">/</span> MARK 0</div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="top-nav" id="topNav">
+      <a href="#home" class="nav-link active">Overview</a>
+      <a href="#modules" class="nav-link">Modules</a>
+      <a href="#resources" class="nav-link">Resources</a>
+    </nav>
+    <div class="clock-block"><span class="clock-label">LOCAL TIME</span><strong id="clock">--:--:--</strong></div>
+  </header>
+
+  <main id="home">
+    <section class="command-layout">
+      <aside class="side-rail">
+        <div class="rail-heading">NAVIGATION</div>
+        <a href="#home" class="rail-link selected"><span class="rail-icon">⌂</span><span>Overview</span></a>
+        <a href="#modules" class="rail-link"><span class="rail-icon">◈</span><span>Modules</span></a>
+        <a href="#resources" class="rail-link"><span class="rail-icon">⌕</span><span>Resources</span></a>
+        <div class="rail-bottom">
+          <div class="rail-heading">SYSTEM</div>
+          <div class="system-state"><span class="tiny-dot"></span> Core stable</div>
+          <div class="system-state"><span class="tiny-dot"></span> All systems nominal</div>
+        </div>
+      </aside>
+
+      <section class="main-stage">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> ECE KNOWLEDGE & DESIGN SYSTEM</div>
+            <h1>Good to see you<span class="cyan">.</span></h1>
+            <p class="welcome-copy">Your ECE knowledge system is ready. Explore, understand, design.</p>
+          </div>
+          <div class="session-chip"><span class="tiny-dot"></span> SESSION ACTIVE</div>
+        </div>
+
+        <div class="core-stage" aria-label="ATLAS central interface">
+          <div class="stage-grid"></div>
+          <div class="coordinate coord-top">SECTOR 07 <span>·</span> SILICON KNOWLEDGE NETWORK</div>
+          <div class="coordinate coord-bottom">ATLAS CORE <span>·</span> SOC.001.026</div>
+          <div class="orbit orbit-outer"></div>
+          <div class="orbit orbit-middle"></div>
+          <div class="orbit orbit-inner"></div>
+          <div class="orbit orbit-dash"></div>
+          <div class="orbit-node node-a"></div>
+          <div class="orbit-node node-b"></div>
+          <div class="orbit-node node-c"></div>
+          <div class="core-glow"></div>
+          <button class="atlas-core" id="coreButton" aria-label="Activate ATLAS core">
+            <span class="core-overline">SILICON KNOWLEDGE SYSTEM</span>
+            <span class="core-letter">A</span>
+            <span class="core-name">A T L A S</span>
+            <span class="core-subtitle">DESIGN THE FUTURE</span>
+          </button>
+          <div class="core-caption"><span class="tiny-dot"></span> CORE INITIALISED</div>
+          <div class="orbit-label label-left">LEARN <span>01</span></div>
+          <div class="orbit-label label-right">ARCHITECT <span>02</span></div>
+          <div class="orbit-label label-bottom">BUILD <span>03</span></div>
+        </div>
+
+        <div class="quick-readout">
+          <div class="readout"><span class="readout-icon">◈</span><div><small>ACTIVE MODULES</small><strong>04 <em>/ 04</em></strong></div></div>
+          <div class="readout"><span class="readout-icon">⌁</span><div><small>KNOWLEDGE DOMAIN</small><strong>ECE / SoC</strong></div></div>
+          <div class="readout"><span class="readout-icon">✧</span><div><small>LEARNING MODE</small><strong>EXPLORE · BUILD</strong></div></div>
+        </div>
+      </section>
+
+      <aside class="right-panel" id="modules">
+        <div class="panel-topline"><span>AVAILABLE MODULES</span><span class="panel-index">04</span></div>
+        <h2>Choose your<br><span>destination.</span></h2>
+        <p class="panel-intro">Select a module to enter its workspace.</p>
+
+        <button class="module-card" data-module="library">
+          <span class="module-icon">▤</span>
+          <span class="module-copy"><strong>Library</strong><small>ECE / SoC technical library</small></span>
+          <span class="module-arrow">↗</span>
+          <span class="module-number">01</span>
+        </button>
+        <button class="module-card" data-module="intelligence">
+          <span class="module-icon">✧</span>
+          <span class="module-copy"><strong>Intelligence</strong><small>Guided SoC concept explorer</small></span>
+          <span class="module-arrow">↗</span>
+          <span class="module-number">02</span>
+        </button>
+        <button class="module-card" data-module="workspace">
+          <span class="module-icon">⌘</span>
+          <span class="module-copy"><strong>Workspace</strong><small>Notes, tasks & progress</small></span>
+          <span class="module-arrow">↗</span>
+          <span class="module-number">03</span>
+        </button>
+        <button class="module-card" data-module="moments">
+          <span class="module-icon">✦</span>
+          <span class="module-copy"><strong>Moments</strong><small>A birthday experience</small></span>
+          <span class="module-arrow">↗</span>
+          <span class="module-number">04</span>
+        </button>
+
+        <div class="panel-footer"><span class="tiny-dot"></span> MODULE DIRECTORY UPDATED</div>
+      </aside>
+    </section>
+
+    <section class="resource-section" id="resources">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> KNOWLEDGE ACCESS</div><h2>Resource <span class="cyan">scanner.</span></h2></div>
+        <span class="section-tag">DEMO DATABASE / LOCAL</span>
+      </div>
+      <div class="resource-toolbar">
+        <p>Start with trusted ECE, digital design, computer architecture and open-source silicon resources.</p>
+        <label class="search-wrap"><span>⌕</span><input type="search" id="resourceSearch" placeholder="Search the directory..." aria-label="Search sample resources"></label>
+      </div>
+      <div class="resource-grid" id="resourceGrid">
+        <article class="resource-card"><div class="resource-meta"><span>01 / DIGITAL</span><span class="resource-status">OPEN</span></div><h3>Digital Logic</h3><p>Build the foundations of combinational and sequential circuits.</p><a class="resource-arrow" href="library.html">↗</a></article>
+        <article class="resource-card"><div class="resource-meta"><span>02 / ARCHITECTURE</span><span class="resource-status">OPEN</span></div><h3>Computer Architecture</h3><p>Understand processors, memory, datapaths and instruction execution.</p><a class="resource-arrow" href="intelligence.html#architecture">↗</a></article>
+        <article class="resource-card"><div class="resource-meta"><span>03 / RTL</span><span class="resource-status">OPEN</span></div><h3>Verilog & SystemVerilog</h3><p>Translate hardware ideas into synthesizable RTL and testbenches.</p><a class="resource-arrow" href="library.html#catalogue">↗</a></article>
+        <article class="resource-card"><div class="resource-meta"><span>04 / SoC</span><span class="resource-status">OPEN</span></div><h3>SoC Architecture</h3><p>Explore how processor cores, memory and peripherals work together.</p><a class="resource-arrow" href="intelligence.html">↗</a></article>
+      </div>
+      <p class="no-results" id="noResults" hidden>No matching entries. Try another keyword.</p>
+    </section>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#home"><span class="brand-symbol">A</span><span class="brand-name">ATLAS<span>.</span></span></a>
+      <p>Adaptive Toolkit for Learning, Architecture & Systems</p>
+      <span>© <span id="year"></span> ATLAS <b>·</b> BUILT FOR CURIOSITY</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="module-dialog" id="moduleDialog">
+    <button class="dialog-close" id="dialogClose" aria-label="Close dialog">×</button>
+    <div class="dialog-kicker" id="dialogKicker">ATLAS MODULE / 01</div>
+    <div class="dialog-symbol" id="dialogSymbol">▤</div>
+    <h2 id="dialogTitle">Library</h2>
+    <p id="dialogDescription">Your knowledge repository.</p>
+    <div class="dialog-status"><span class="tiny-dot"></span><span id="dialogStatus">MODULE PREVIEW</span></div>
+    <p class="dialog-note">Select a module to explore the ECE learning system. Your notes and bookmarks stay in this browser.</p>
+  </dialog>
+
+  <script src="js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase-config.js"></script><script src="js/account.js"></script><script src="js/cloud-sync.js"></script><script src="js/progress.js"></script><script src="js/updater.js"></script></body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "version": "1.0.1",
+  "build": "local",
+  "date": "2026-12-12",
+  "notes": [
+    "Restored the original dark navy look: removed a harsh cyan glow and white background",
+    "Self-updating ATLAS: new versions reach every device automatically",
+    "Intelligence 2.0: 80 questions, 5 or 10-question sessions, adaptive difficulty, history and review",
+    "Appearance engine with live preview and reset"
+  ]
+}

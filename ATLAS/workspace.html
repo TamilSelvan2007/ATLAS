@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06111f">
+  <title>ATLAS Workspace | ECE Learning System</title>
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/workspace.css">
+<link rel="stylesheet" href="css/theme.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png"><script src="js/theme.js"></script></head>
+<body class="workspace-page">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="scanline"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Return to ATLAS"><span class="brand-symbol">A</span><span class="brand-name">ATLAS<span>.</span></span></a>
+    <div class="top-status"><i class="status-light"></i> WORKSPACE MODULE <span class="status-divider">/</span> ONLINE</div>
+    <nav class="top-nav workspace-nav"><a href="index.html">Command Centre</a><a href="library.html">Library</a><a href="intelligence.html">Intelligence</a><a href="moments.html">Moments</a><a href="#workspace" class="active">Workspace</a></nav>
+    <div class="clock-block"><span class="clock-label">LOCAL TIME</span><strong id="workspaceClock">--:--:--</strong></div>
+  </header>
+
+  <main class="workspace-shell" id="workspace">
+    <div class="workspace-heading">
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> ATLAS MODULE / 03</div><h1>Your learning <span class="cyan">workspace.</span></h1><p class="workspace-lead">Capture ECE concepts, organise SoC learning tasks and track your progress.</p></div>
+      <a class="back-command" href="index.html">← COMMAND CENTRE</a>
+    </div>
+
+    <section class="workspace-welcome">
+      <div><div class="overview-kicker">PERSONAL LEARNING SYSTEM <span class="tiny-dot"></span> READY</div><h2>Make progress <span>visible.</span></h2><p>Your notes and tasks work offline. Configure Supabase and sign in to enable account-based synchronisation across devices.</p></div>
+      <div class="workspace-date"><span id="todayLabel">TODAY</span><strong id="dateLabel">--</strong><small id="dayLabel">--</small></div>
+    </section>
+
+    <section class="workspace-stats" aria-label="Workspace summary">
+      <div class="workspace-stat"><span>NOTES CREATED</span><strong id="notesTotal">00</strong><small>YOUR KNOWLEDGE CAPTURE</small></div>
+      <div class="workspace-stat"><span>OPEN TASKS</span><strong id="tasksOpen">00</strong><small>NEXT ACTIONS</small></div>
+      <div class="workspace-stat"><span>COMPLETED</span><strong id="tasksDone">00</strong><small>FINISHED TASKS</small></div>
+    </section>
+
+    <div class="workspace-grid">
+      <section class="workspace-panel notes-panel">
+        <div class="panel-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> KNOWLEDGE CAPTURE</div><h2>Quick <span class="cyan">notes.</span></h2></div><span class="section-tag">LOCAL / CLOUD SYNC</span></div>
+        <form id="noteForm" class="note-form">
+          <label for="noteTitle">NOTE TITLE</label><input id="noteTitle" maxlength="80" placeholder="e.g. How a 5-stage pipeline works" required>
+          <label for="noteSubject">SUBJECT / TAG</label><input id="noteSubject" maxlength="40" placeholder="e.g. Computer Architecture">
+          <label for="noteBody">YOUR NOTES</label><textarea id="noteBody" rows="5" maxlength="4000" placeholder="Capture an explanation, an idea, a doubt or a useful connection..." required></textarea>
+          <div class="form-bottom"><small id="noteHint">Your note stays in this browser.</small><button type="submit" class="primary-action">SAVE NOTE ↗</button></div>
+        </form>
+        <div class="saved-notes-heading"><h3>Saved notes</h3><span id="notesCountLabel">00 ENTRIES</span></div>
+        <div id="notesList" class="notes-list" aria-live="polite"></div>
+        <div id="notesEmpty" class="panel-empty">No notes yet. Capture your first useful idea above.</div>
+      </section>
+
+      <section class="workspace-panel tasks-panel">
+        <div class="panel-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ACTION TRACKER</div><h2>Next <span class="cyan">steps.</span></h2></div><span class="section-tag">TASK BOARD</span></div>
+        <form id="taskForm" class="task-form"><input id="taskInput" maxlength="120" placeholder="Add a learning task..." aria-label="New learning task" required><button type="submit" aria-label="Add task">+</button></form>
+        <div class="task-progress"><div><span>COMPLETION</span><strong id="taskPercent">0%</strong></div><div class="progress-track"><span id="taskProgressBar"></span></div></div>
+        <div id="tasksList" class="tasks-list" aria-live="polite"></div>
+        <div id="tasksEmpty" class="panel-empty">Your task board is clear. Add one small next step.</div>
+        <div class="task-footer"><button id="clearCompleted" class="text-action" type="button">CLEAR COMPLETED</button><span>SMALL STEPS. CONSISTENT PROGRESS.</span></div>
+      </section>
+    </div>
+
+    <section class="workspace-guidance"><span class="guidance-icon">i</span><div><strong>A note about your data</strong><p>This is a front-end prototype. Notes and tasks use browser localStorage, so they remain after a refresh in the same browser profile, but they are not synced between devices. Clearing browser site data may erase them. A future account-backed version would need a secure database and sign-in system.</p></div></section>
+    <footer class="footer workspace-footer"><a class="brand footer-brand" href="index.html"><span class="brand-symbol">A</span><span class="brand-name">ATLAS<span>.</span></span></a><p>Adaptive Toolkit for Learning, Architecture & Systems</p><span>© <span id="workspaceYear"></span> ATLAS <b>·</b> WORKSPACE MODULE</span></footer>
+  </main>
+  <script src="js/workspace.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase-config.js"></script><script src="js/account.js"></script><script src="js/cloud-sync.js"></script><script src="js/progress.js"></script><script src="js/updater.js"></script></body>
+</html>

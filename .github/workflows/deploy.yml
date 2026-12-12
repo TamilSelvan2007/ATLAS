@@ -1,0 +1,41 @@
+# Deploys ATLAS to GitHub Pages on every push to main. Push = release. No ZIP files needed.
+name: Deploy ATLAS
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stamp version.json with this build
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime
+          p = "version.json"
+          v = json.load(open(p))
+          v["build"] = os.environ["GITHUB_SHA"][:7]
+          v["date"] = datetime.datetime.utcnow().strftime("%Y-%m-%d")
+          json.dump(v, open(p, "w"), indent=2)
+          PY
+      - name: Assemble site (exclude backend and tooling files)
+        run: |
+          mkdir _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude 'supabase' --exclude 'tests' --exclude '*.zip' ./ _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

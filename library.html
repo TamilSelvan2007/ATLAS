@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06111f">
+  <title>ATLAS Library | ECE & SoC Resources</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/library.css">
+<link rel="stylesheet" href="css/theme.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png"><script src="js/theme.js"></script></head>
+<body class="library-page">
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="scanline"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Return to ATLAS command centre">
+      <span class="brand-symbol">A</span><span class="brand-name">ATLAS<span>.</span></span>
+    </a>
+    <div class="top-status"><i class="status-light"></i> LIBRARY MODULE <span class="status-divider">/</span> ONLINE</div>
+    <nav class="top-nav library-top-nav">
+      <a href="index.html">Command Centre</a>
+      <a href="intelligence.html">Intelligence</a>
+      <a href="workspace.html">Workspace</a>
+      <a href="moments.html">Moments</a>
+      <a href="#catalogue" class="active">Catalogue</a>
+    </nav>
+    <div class="clock-block"><span class="clock-label">LOCAL TIME</span><strong id="libraryClock">--:--:--</strong></div>
+  </header>
+
+  <main class="library-shell">
+    <div class="library-heading-row">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> ATLAS MODULE / 01</div>
+        <h1>Knowledge <span class="cyan">repository.</span></h1>
+        <p class="library-lead">A curated launchpad for digital design, computer architecture, RTL, verification and open-source silicon.</p>
+      </div>
+      <a class="back-command" href="index.html">← COMMAND CENTRE</a>
+    </div>
+
+    <section class="library-overview">
+      <div class="library-overview-main">
+        <div class="overview-kicker">LIBRARY CORE <span class="tiny-dot"></span> ACTIVE</div>
+        <h2>Find what you need.<br><span>Learn with direction.</span></h2>
+        <p>Explore university courses, official specifications, HDL tools and open-source chip-design ecosystems. ATLAS links directly to original publishers and project documentation.</p>
+      </div>
+      <div class="overview-stats">
+        <div><strong id="resourceCount">12</strong><span>CURATED SOURCES</span></div>
+        <div><strong id="bookmarkCount">00</strong><span>YOUR BOOKMARKS</span></div>
+        <div><strong>06</strong><span>COLLECTIONS</span></div>
+      </div>
+    </section>
+
+    <section class="catalogue-section" id="catalogue">
+      <div class="catalogue-title-row">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> RESOURCE DIRECTORY</div>
+          <h2>Explore the <span class="cyan">catalogue.</span></h2>
+        </div>
+        <span class="section-tag">SOURCE-VERIFIED LINKS</span>
+      </div>
+
+      <div class="catalogue-tools">
+        <label class="library-search"><span>⌕</span><input id="librarySearch" type="search" placeholder="Search resources, subjects or keywords..." aria-label="Search library resources"></label>
+        <button class="bookmark-filter" id="bookmarkFilter" aria-pressed="false">☆ <span>BOOKMARKS</span></button>
+      </div>
+
+      <div class="category-tabs" id="categoryTabs" aria-label="Filter by collection">
+        <button class="category-tab active" data-category="all">ALL RESOURCES <span>12</span></button>
+        <button class="category-tab" data-category="fundamentals">FUNDAMENTALS</button>
+        <button class="category-tab" data-category="courses">OPEN COURSES</button>
+        <button class="category-tab" data-category="rtl">RTL & VERIFICATION</button>
+        <button class="category-tab" data-category="architecture">ARCHITECTURE</button>
+        <button class="category-tab" data-category="tools">OPEN-SOURCE TOOLS</button>
+      </div>
+
+      <div class="catalogue-meta"><span id="resultLabel">SHOWING 12 RESOURCES</span><span>EXTERNAL SOURCES OPEN IN A NEW TAB ↗</span></div>
+      <div class="library-grid" id="libraryGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <span>⌕</span><h3>No matching resources</h3><p>Try another keyword or clear the active filters.</p>
+        <button id="clearFilters">CLEAR FILTERS</button>
+      </div>
+    </section>
+
+    <section class="library-note">
+      <div class="note-symbol">i</div>
+      <div><strong>ATLAS source policy</strong><p>We prioritise open learning platforms, original technical documentation and reputable references. ATLAS does not host or redistribute copyrighted textbooks. Check each source for access conditions, course availability and the latest version.</p></div>
+    </section>
+
+    <footer class="footer library-footer">
+      <a class="brand footer-brand" href="index.html"><span class="brand-symbol">A</span><span class="brand-name">ATLAS<span>.</span></span></a>
+      <p>Adaptive Toolkit for Learning, Architecture & Systems</p>
+      <span>© <span id="libraryYear"></span> ATLAS <b>·</b> LIBRARY MODULE</span>
+    </footer>
+  </main>
+
+  <script src="js/library.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase-config.js"></script><script src="js/account.js"></script><script src="js/cloud-sync.js"></script><script src="js/updater.js"></script></body>
+</html>
